@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que no salte la luz: plantilla gratis · El TecnoCasero</title>
+<meta name="description" content="Plantilla gratis para Home Assistant: cuando la casa pasa de su potencia, apaga sola lo justo para que no salte la luz.">
+<meta property="og:title" content="Que no salte la luz: plantilla gratis">
+<meta property="og:description" content="Tu casa apaga sola lo justo. Para Home Assistant, con instrucciones para tu asistente de IA.">
+<meta property="og:image" content="https://eltecnocasero.github.io/img/chispa.jpg">
+<link rel="icon" href="img/chispa.jpg">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light;--tinta:#14233d;--suave:#55617a;--azul:#2459c4;--sol:#ffd23f}
+body{font:1.0625rem/1.55 system-ui,sans-serif;color:var(--tinta);background:#e9eff5}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;display:grid;gap:1.25rem}
+header{display:flex;align-items:center;gap:.75rem;font-weight:700}
+header img{width:3rem;height:3rem;border-radius:50%}
+h1{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.2;margin-bottom:.5rem}
+p{text-wrap:pretty}.g{color:var(--suave)}
+section{background:#fff;border-radius:1.5rem;padding:1.4rem 1.5rem;box-shadow:0 14px 34px -22px rgb(20 35 61/.4)}
+.hero{background:none;box-shadow:none;padding:.5rem 0;display:grid;gap:1rem}
+.hero p{font-size:1.2rem}
+.acc{display:flex;flex-wrap:wrap;gap:.65rem}
+.b{display:inline-block;font:inherit;font-weight:700;color:var(--tinta);background:#e4ebf4;border:0;border-radius:1rem;padding:.85rem 1.25rem;text-decoration:none;cursor:pointer}
+.b.pri{background:var(--sol)}.b:active{transform:scale(.97)}
+a{color:var(--azul)}:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+ol,ul{padding-left:1.25rem;display:grid;gap:.45rem}
+.v{list-style:none;padding:0;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.v a{color:inherit;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.25;display:grid;gap:.4rem}
+.v img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:.9rem}
+details pre{white-space:pre-wrap;font:.9rem/1.5 ui-monospace,monospace;background:#f3f6fa;border-radius:1rem;padding:1rem;margin-top:.75rem;max-height:22rem;overflow:auto}
+summary{cursor:pointer;font-weight:600;margin-top:.9rem}
+footer{color:var(--suave);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+@media(max-width:34rem){.v{grid-template-columns:repeat(2,1fr)}.b{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="img/chispa.jpg" alt="" width="48" height="48">El TecnoCasero</header>
+<section class="hero">
+<h1>Que no salte la luz</h1>
+<p>Cuando la casa pasa de su potencia, esta plantilla apaga sola lo justo. Y cuando hay sitio, lo vuelve a encender. Gratis, para Home Assistant.</p>
+<div class="acc"><a class="b pri" href="https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Feltecnocasero%2Fplantillas%2Fmain%2Fque-no-salte-la-luz%2Fproteccion-potencia.yaml">Importar en Home Assistant</a><a class="b" href="#ia">Que me la monte mi IA</a></div>
+</section>
+<section>
+<h2>Antes de importarla</h2>
+<ul>
+<li>Un medidor del consumo de toda la casa, en vatios.</li>
+<li>Un medidor por aparato: enchufes con medición o el propio aparato.</li>
+<li>Un ayudante de texto vacío, con longitud máxima de 255. La plantilla apunta ahí lo que ha apagado.</li>
+</ul>
+<p style="margin-top:.8rem">Funciona desde Home Assistant 2024.10. <a href="https://github.com/eltecnocasero/plantillas/tree/main/que-no-salte-la-luz">Guía completa, opción por opción</a></p>
+</section>
+<section>
+<h2>Empieza en modo ensayo</h2>
+<p>Viene activado: solo te avisa de lo que haría, sin tocar nada. Déjalo unos días y, si te convence, quítalo.</p>
+<p style="margin-top:.6rem">El termo, el horno y todo lo que gaste mucho van con un relé preparado para esa carga, instalado por un electricista.</p>
+</section>
+<section id="ia">
+<h2>Que te la monte tu asistente de IA</h2>
+<p>Copia las instrucciones, pégalas en Claude, ChatGPT o el que uses y rellena los huecos entre corchetes. No le pases contraseñas ni la dirección de tu Home Assistant.</p>
+<div class="acc" style="margin-top:.9rem"><button class="b pri" id="copia" type="button">Copiar las instrucciones</button></div>
+<p id="dicho" role="status" class="g"></p>
+<details id="verlas"><summary>Verlas antes</summary><pre id="texto">Quiero una automatización de Home Assistant (YAML, sintaxis actual: `triggers`, `conditions`, `actions`) que proteja la potencia contratada para que no salte el limitador. Hazla para mi instalación con estos datos:
+
+- Potencia contratada: [por ejemplo, 4600] W.
+- Sensor de consumo de toda la casa (W): [por ejemplo, sensor.consumo_casa].
+- Aparatos que se pueden pausar, del menos al más importante, cada uno con su sensor de potencia:
+  1. [aparato] → [sensor de potencia]
+  2. [aparato] → [sensor de potencia]
+  3. [aparato] → [sensor de potencia]
+  (el termo, si lo hay, el último)
+- Cómo quiero los avisos: [notificación al móvil, Telegram…].
+
+Cómo tiene que funcionar:
+
+1. **Apagar solo lo justo.** Si el consumo pasa de la potencia contratada durante 2 minutos (o de una vez y media esa potencia durante 10 s), calcula cuánto sobra y apaga el primer aparato encendido de la lista que, él solo, lo cubra. Si ninguno lo cubre, el primero encendido. Si sigue alto, repite cada 20 s, como mucho 10 veces. Ignora aparatos que gasten menos de 40 W. El último de la lista (el termo) solo se apaga si ni apagando todos los demás juntos se baja del límite.
+2. **Recordar lo pausado.** Guarda en un ayudante de texto qué ha apagado y cuánto gastaba, **antes** de apagarlo, para devolverlo después. Dime cómo crear ese ayudante (con longitud máxima suficiente).
+3. **Volver a encender sin tirones.** Cuando el consumo lleve 3 minutos por debajo de [más o menos el 90 % de mi potencia] W, devuelve lo último que apagó, pero solo si el consumo actual más lo que gastaba ese aparato queda por debajo de ese umbral. Entre uno y otro, 10 minutos. Revísalo también al arrancar Home Assistant y cada 5 minutos, y no devuelvas nada si el sensor de consumo no tiene lectura.
+4. **Avisarme** cada vez que pause o devuelva algo, y si con todo pausado sigue alto.
+5. **Modo ensayo** con un interruptor: mientras esté activado, solo avisa de lo que haría, sin tocar nada.
+
+Explícame paso a paso cómo instalarla y cómo probarla en modo ensayo. Recuérdame que los aparatos de mucha potencia (termo, horno) van con un relé o contactor adecuado instalado por un electricista.</pre></details>
+</section>
+<section>
+<h2>Los vídeos que lo explican</h2>
+<ul class="v"><li><a href="https://youtube.com/shorts/vyHnbzS0GpM"><img src="img/luz-1.jpg" alt="" loading="lazy">1. La idea</a></li><li><a href="https://youtube.com/shorts/Sp2uSBPmFoY"><img src="img/luz-2.jpg" alt="" loading="lazy">2. Qué necesitas</a></li><li><a href="https://youtube.com/shorts/03rxo4PfGLo"><img src="img/luz-3.jpg" alt="" loading="lazy">3. Qué se apaga primero</a></li><li><a href="https://youtube.com/shorts/AeBVqwRQUVw"><img src="img/luz-4.jpg" alt="" loading="lazy">4. Cómo vuelve a encender</a></li></ul>
+</section>
+<footer><a href="https://www.youtube.com/@eltecnocasero">YouTube</a><a href="https://www.tiktok.com/@eltecnocasero">TikTok</a><a href="https://www.instagram.com/eltecnocasero">Instagram</a><a href="https://www.facebook.com/eltecnocasero">Facebook</a><a href="https://github.com/eltecnocasero/plantillas">GitHub</a><a href="privacidad.html">Privacidad</a><span>Es un ejemplo para adaptar, sin garantías (licencia MIT).</span></footer>
+</main>
+<script>
+const b=document.getElementById("copia"),t=document.getElementById("texto"),d=document.getElementById("dicho");
+b.onclick=async()=>{try{await navigator.clipboard.writeText(t.textContent);d.textContent="Copiadas. Pégalas en tu asistente."}catch{document.getElementById("verlas").open=true;getSelection().selectAllChildren(t);d.textContent="No se han podido copiar solas: están seleccionadas, cópialas tú."}};
+</script>
+</body>
+</html>
