@@ -42,7 +42,7 @@ footer{color:var(--suave);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.4rem
 <section class="hero">
 <h1>Que no salte la luz</h1>
 <p>Cuando la casa pasa de su potencia, esta plantilla apaga sola lo justo. Y cuando hay sitio, lo vuelve a encender. Gratis, para Home Assistant.</p>
-<div class="acc"><a class="b pri" href="https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Feltecnocasero%2Fplantillas%2Fmain%2Fque-no-salte-la-luz%2Fproteccion-potencia.yaml">Importar en Home Assistant</a><a class="b" href="#ia">Que me la monte mi IA</a></div>
+<div class="acc"><a class="b pri" data-goatcounter-click="boton-importar" data-goatcounter-title="Botón: importar en Home Assistant" href="https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Feltecnocasero%2Fplantillas%2Fmain%2Fque-no-salte-la-luz%2Fproteccion-potencia.yaml">Importar en Home Assistant</a><a class="b" href="#ia">Que me la monte mi IA</a></div>
 </section>
 <section>
 <h2>Antes de importarla</h2>
@@ -51,7 +51,7 @@ footer{color:var(--suave);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.4rem
 <li>Un medidor por aparato: enchufes con medición o el propio aparato.</li>
 <li>Un ayudante de texto vacío, con longitud máxima de 255. La plantilla apunta ahí lo que ha apagado.</li>
 </ul>
-<p style="margin-top:.8rem">Funciona desde Home Assistant 2024.10. <a href="https://github.com/eltecnocasero/plantillas/tree/main/que-no-salte-la-luz">Guía completa, opción por opción</a></p>
+<p style="margin-top:.8rem">Funciona desde Home Assistant 2024.10. <a data-goatcounter-click="enlace-guia" data-goatcounter-title="Enlace: guía completa en GitHub" href="https://github.com/eltecnocasero/plantillas/tree/main/que-no-salte-la-luz">Guía completa, opción por opción</a></p>
 </section>
 <section>
 <h2>Empieza en modo ensayo</h2>
@@ -61,7 +61,7 @@ footer{color:var(--suave);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.4rem
 <section id="ia">
 <h2>Que te la monte tu asistente de IA</h2>
 <p>Copia las instrucciones, pégalas en Claude, ChatGPT o el que uses y rellena los huecos entre corchetes. No le pases contraseñas ni la dirección de tu Home Assistant.</p>
-<div class="acc" style="margin-top:.9rem"><button class="b pri" id="copia" type="button">Copiar las instrucciones</button></div>
+<div class="acc" style="margin-top:.9rem"><button class="b pri" id="copia" type="button" data-goatcounter-click="boton-copiar-ia" data-goatcounter-title="Botón: copiar instrucciones para la IA">Copiar las instrucciones</button></div>
 <p id="dicho" role="status" class="g"></p>
 <details id="verlas"><summary>Verlas antes</summary><pre id="texto">Quiero una automatización de Home Assistant (YAML, sintaxis actual: `triggers`, `conditions`, `actions`) que proteja la potencia contratada para que no salte el limitador. Hazla para mi instalación con estos datos:
 
@@ -94,5 +94,6 @@ Explícame paso a paso cómo instalarla y cómo probarla en modo ensayo. Recuér
 const b=document.getElementById("copia"),t=document.getElementById("texto"),d=document.getElementById("dicho");
 b.onclick=async()=>{try{await navigator.clipboard.writeText(t.textContent);d.textContent="Copiadas. Pégalas en tu asistente."}catch{document.getElementById("verlas").open=true;getSelection().selectAllChildren(t);d.textContent="No se han podido copiar solas: están seleccionadas, cópialas tú."}};
 </script>
+<script data-goatcounter="https://eltecnocasero.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
