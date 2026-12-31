@@ -95,6 +95,9 @@ Explícame paso a paso cómo instalarla y cómo probarla en modo ensayo. Recuér
 <script>
 const b=document.getElementById("copia"),t=document.getElementById("texto"),d=document.getElementById("dicho");
 b.onclick=async()=>{try{await navigator.clipboard.writeText(t.textContent);d.textContent="Copiadas. Pégalas en tu asistente."}catch{document.getElementById("verlas").open=true;getSelection().selectAllChildren(t);d.textContent="No se han podido copiar solas: están seleccionadas, cópialas tú."}};
+// Cada clic dice de qué enlace venía quien pulsa: el mismo ?ref= que su visita o, si no lo trae, la web de la que llega.
+const de=new URLSearchParams(location.search).get("ref")||(document.referrer.startsWith(location.origin)?"":document.referrer);
+if(de)document.querySelectorAll("[data-goatcounter-click]").forEach(e=>{e.dataset.goatcounterReferrer=de});
 </script>
 <script data-goatcounter="https://eltecnocasero.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
